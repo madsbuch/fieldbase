@@ -1,0 +1,37 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: fieldbase
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  fieldbase:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      # Single var, dialect inferred from the scheme. Override at run time:
+      #   FIELDBASE_DATABASE_URL=postgres://... docker compose up
+      FIELDBASE_DATABASE_URL: ${FIELDBASE_DATABASE_URL:-postgres://postgres:postgres@postgres:5432/fieldbase}
+      FIELDBASE_DEPLOYMENT: web
+      FIELDBASE_AUTH_MODE: ${FIELDBASE_AUTH_MODE:-single}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    ports:
+      - "3000:3000"
+    # Migrations do NOT run automatically. After first start, either:
+    #   docker compose exec fieldbase bun run --filter @fieldbase/backend db:migrate
+    # or open the UI and use Settings → Migrations → Run pending.
+
+volumes:
+  postgres-data:

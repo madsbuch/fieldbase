@@ -1,0 +1,1 @@
+ALTER TABLE `TokenProviders` ADD `default_model` text;

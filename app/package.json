@@ -1,0 +1,43 @@
+{
+  "name": "fieldbase",
+  "version": "0.0.1",
+  "private": true,
+  "description": "An open-source agentic data workbench. Web (Docker) and desktop (Tauri) deployments; Postgres or SQLite.",
+  "license": "MIT",
+  "workspaces": [
+    "shared",
+    "backend",
+    "frontend",
+    "desktop",
+    "cli"
+  ],
+  "scripts": {
+    "dev:web": "bun run dev:backend & bun run dev:frontend",
+    "dev:backend": "cd backend && bun run dev",
+    "dev:frontend": "cd frontend && bun run dev",
+    "dev:desktop": "cd desktop && bun run tauri:dev",
+    "build:frontend": "cd frontend && bun run build",
+    "build:backend": "cd backend && bun run build",
+    "build:desktop": "cd desktop && bun run tauri:build",
+    "build:web": "bun run build:frontend && bun run build:backend",
+    "build:docker": "docker build -t fieldbase:latest .",
+    "test": "bun run test:backend",
+    "test:backend": "cd backend && bun test src/",
+    "test:frontend": "cd frontend && bun run test:run",
+    "verify:prereqs": "bun run scripts/verify-desktop-prereqs.ts dev",
+    "verify:prereqs:build": "bun run scripts/verify-desktop-prereqs.ts build",
+    "smoke:sidecar": "bun run scripts/smoke-test-sidecar.ts",
+    "desktop:kill-stale": "bun run scripts/kill-stale-sidecar.ts",
+    "typecheck": "bun run typecheck:backend && bun run typecheck:frontend && bun run typecheck:shared",
+    "typecheck:shared": "cd shared && bunx tsc --noEmit",
+    "typecheck:backend": "cd backend && bunx tsc --noEmit",
+    "typecheck:frontend": "cd frontend && bunx tsc -b",
+    "lint": "bun run lint:backend && bun run lint:frontend",
+    "lint:backend": "cd backend && bun run lint",
+    "lint:frontend": "cd frontend && bun run lint",
+    "verify": "bun run typecheck && bun run lint && bun run test && bun run test:frontend && bun run verify:prereqs && bun run smoke:sidecar"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  }
+}

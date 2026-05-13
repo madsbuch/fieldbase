@@ -1,0 +1,18 @@
+{
+  "name": "@fieldbase/desktop",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "tauri:dev": "bun run build:sidecar && bun run prereqs && bun run kill-stale && tauri dev",
+    "kill-stale": "bun run ../scripts/kill-stale-sidecar.ts",
+    "tauri:build": "bun run prereqs:build && tauri build",
+    "icons": "bun run scripts/generate-icons.ts",
+    "build:sidecar": "cd ../backend && bun run build:sidecar",
+    "prereqs": "bun run ../scripts/verify-desktop-prereqs.ts dev",
+    "prereqs:build": "bun run ../scripts/verify-desktop-prereqs.ts build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0"
+  }
+}

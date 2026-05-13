@@ -1,0 +1,42 @@
+node_modules/
+dist/
+build/
+out/
+.cache/
+*.log
+.DS_Store
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Claude / MCP local config (may contain bearer tokens)
+.mcp.json
+
+# Bun
+bun.lockb
+
+# Tauri
+app/desktop/src-tauri/target/
+app/desktop/src-tauri/gen/
+
+# Drizzle
+app/backend/drizzle/.snapshot.json
+
+# SQLite local data
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# Backend bundles
+app/backend/bundle/
+app/backend/sidecar-bin/
+
+# Test/coverage
+coverage/
+.vitest/
+
+# Academic paper (kept private for now)
+paper/

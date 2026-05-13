@@ -1,0 +1,47 @@
+{
+  "name": "@fieldbase/backend",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "module": "index.ts",
+  "scripts": {
+    "dev": "bun --watch index.ts",
+    "start": "bun run index.ts",
+    "build": "bun build ./index.ts --target=bun --outdir=./bundle --minify",
+    "build:sidecar": "bun build ./index.ts --compile --target=bun-darwin-arm64 --outfile=./sidecar-bin/fieldbase-backend-aarch64-apple-darwin",
+    "lint": "eslint .",
+    "test": "bun test src/",
+    "db:generate:pg": "bunx drizzle-kit generate --config=drizzle.pg.config.ts",
+    "db:generate:sqlite": "bunx drizzle-kit generate --config=drizzle.sqlite.config.ts",
+    "db:migrate": "bun src/db/migrate.ts",
+    "db:seed": "bun src/db/seed.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.80.0",
+    "@aws-sdk/client-bedrock-runtime": "^3.1045.0",
+    "@elysiajs/cors": "^1.2",
+    "@fieldbase/shared": "workspace:*",
+    "@jitl/quickjs-ng-wasmfile-release-asyncify": "0.31",
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "@sebastianwessel/quickjs": "^3.0.1",
+    "drizzle-kit": "^0.31.10",
+    "drizzle-orm": "^0.45.1",
+    "elysia": "^1.2",
+    "jose": "^6.0",
+    "openai": "^6.25.0",
+    "pdf-parse": "^2.4.5",
+    "postgres": "^3.4",
+    "sqlite-vec": "^0.1.6",
+    "xlsx": "^0.18.5",
+    "zod": "^3.24"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.36.0",
+    "@types/bun": "latest",
+    "eslint": "^9.36.0",
+    "typescript-eslint": "^8.57.1"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}

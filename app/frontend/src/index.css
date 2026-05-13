@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+/*
+ * Disable dark-mode `dark:` variants by binding them to an explicit `.dark`
+ * class that we never set. Default Tailwind 4 behaviour is `media`, which
+ * triggers off the OS preference — that activated dozens of `dark:bg-slate-900`
+ * classes in the data-platform-ported EditableGrid and turned the whole grid
+ * black on dark-mode machines. Fieldbase doesn't have a dark theme yet.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+html, body, #root { height: 100%; }
